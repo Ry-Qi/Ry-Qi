@@ -14,11 +14,15 @@ on:
 permissions:
   contents: write
 
+concurrency: profile-writes
+
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
 
       - name: Generate stats card
         uses: stats-organization/github-readme-stats-action@v2
@@ -42,7 +46,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add profile/*.svg
+          git add profile/stats.svg profile/top-langs.svg
           git diff --cached --quiet && exit 0
           git commit -m "Update GitHub stats cards"
           git push
