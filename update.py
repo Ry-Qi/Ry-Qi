@@ -14,8 +14,15 @@ START = "<!-- repos:start -->"
 END = "<!-- repos:end -->"
 SHANGHAI = ZoneInfo("Asia/Shanghai")
 LIMIT = 10
-# Prefer these projects when several repositories have the same star count.
-FEATURED = ("chater", "Quick-Rpc", "coral-word", "chat-sdk", "like-muduo", "mini-search-engine")
+# Insertion order breaks ties when projects have the same star count.
+FEATURED = {
+    "chater": "Distributed chat with group messaging, offline notifications and multi-device sync.",
+    "Quick-Rpc": "Lightweight RPC framework built on Protocol Buffers.",
+    "coral-word": "English vocabulary trainer that schedules reviews with SM-2.",
+    "chat-sdk": "C++ chat assistant that connects to multiple language models.",
+    "like-muduo": "Multithreaded network server inspired by Muduo.",
+    "mini-search-engine": "Full-text search over HTML documents using forward and inverted indexes.",
+}
 
 
 def fetch_repos(username):
@@ -41,7 +48,7 @@ def fetch_repos(username):
 
 
 def description(repo):
-    text = repo.get("description") or repo.get("language") or "—"
+    text = FEATURED.get(repo["name"]) or repo.get("description") or "—"
     text = " ".join(text.split())
     return re.sub(r"([\\|`*_[\]~])", r"\\\1", escape(text, quote=False))
 
@@ -58,9 +65,9 @@ def render_tables(repos):
     def row(repo, value):
         return f"|[{repo['name']}]({repo['html_url']})|{description(repo)}|{value}|"
 
-    lines = ["## Top Projects", "", "|Project|Description|Stars|", "|:--|:--|:--|"]
+    lines = ["## Top Projects", "", "|Project|Description|Language|", "|:--|:--|:--|"]
     for repo in top[:LIMIT]:
-        lines.append(row(repo, f"`{repo['stargazers_count']}⭐`"))
+        lines.append(row(repo, repo.get("language") or "—"))
 
     lines.extend(["", "## Recent Updates", "", "|Project|Description|Last Update|", "|:--|:--|:--|"])
     for repo in recent[:LIMIT]:
