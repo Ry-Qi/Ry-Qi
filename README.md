@@ -1,9 +1,3 @@
-<a href="https://github.com/Ry-Qi/KV"><img src="./profile/hero.svg" width="100%" alt="Ryan Qi · C++ / Go · 后端系统与 AI 基础设施 · 查看 KV 存储引擎"></a>
-
-**成都理工大学 · 软件工程 · 2027 届本科**　 [技术博客](https://blog.csdn.net/xunyiovo?type=blog) · [力扣](https://leetcode.cn/u/xun-yi-cm/) · [全部仓库](https://github.com/Ry-Qi?tab=repositories)
-
-你好，我是 **Ryan Qi**。我用 C++ 写存储引擎和在线推理服务，用 Go 做多模型网关。实习期间，我在唯品会优化搜索推理，在三菱电机自动化开发车载界面，在字节跳动做移动端自动化测试。
-
 [实习经历](#实习经历)　·　[代表项目](#代表项目)　·　[源码与设计笔记](#源码与设计笔记)　·　[技术与学习](#技术与学习)　·　[开发与写作](#开发与写作)
 
 ## 实习经历
