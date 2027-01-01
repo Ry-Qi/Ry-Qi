@@ -1,6 +1,6 @@
 ## Ryan Qi · C++ & Go
 
-I build backend services, from [distributed chat](https://github.com/Ry-Qi/chater) and [RPC](https://github.com/Ry-Qi/Quick-Rpc) to [spaced repetition for English learners](https://github.com/Ry-Qi/coral-word).
+worked at ByteDance, VIP, sanling.
 
 <p>
   <a href="https://github.com/Ry-Qi?tab=overview"><img src="./profile/stats.svg" alt="Ryan Qi’s GitHub activity" width="49%" /></a>
